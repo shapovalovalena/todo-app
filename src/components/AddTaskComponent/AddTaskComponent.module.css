@@ -1,15 +1,22 @@
 .addTaskContainer {
   display: flex;
   flex-direction: column;
-  margin-top: 100px;
-  padding: 0 24px;
+  
+  padding: 60px 24px;
+  position: relative;
+  min-height: 100vh;
+ 
 }
-
+.formBody {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
 .title {
   font-size: 24px;
   font-weight: 600;
   margin-bottom: 20px;
-  color: #ffffff; /* или черный текст, если фон светлый */
+  color: #ffffff; 
 }
 
 .form {
@@ -20,7 +27,7 @@
 
 .input {
   padding: 12px 16px;
-  border: 1px solid #d3d3d3; /* светло-серый бордер */
+  border: 1px solid #d3d3d3; 
   border-radius: 12px;
   font-size: 16px;
   outline: none;
@@ -28,9 +35,6 @@
   color: #272727;
 }
 
-.input::placeholder {
-  color: #a0a0a0;
-}
 
 .bottom {
   display: flex;
@@ -44,28 +48,40 @@
   cursor: pointer;
 
 }
-.submitBtn img {
-  width: 28px;
-  height: 28px;
-}
 
-.formFooter {
-  display: flex;
-justify-content: space-between;
-  align-items: center;
-  margin-top: 60px;
-
-}
 .calendarContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
 }
+
+.noEventsImage {
+  width: 80%;
+  max-width: 400px;
+  margin-top: 50px;
+}
+.backButtonContainer {
+  position: absolute;
+  bottom: 20px;
+   width: 100%;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 12px 24px;
+
+}
+
 .backButton {
-  position: fixed;
-  bottom: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-    z-index: 10;
+ border: none;
+  color: gray;
+  text-align: center;
+}
+
+.submitBtn {
+  background-color: #272727;
+  border: none;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 12px;
 }

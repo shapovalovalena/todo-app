@@ -1,0 +1,28 @@
+.todoItem {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 40px;
+  border: none;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #363636;
+  margin-top: 50px;
+}
+
+.todoInfo h3 {
+  margin: 0;
+  color: white;
+}
+
+.todoInfo p {
+  margin: 4px 0 0 0;
+  font-size: 0.85em;
+  color: #aaa;
+}
+
+.todoActions button {
+  margin-left: 5px;
+}

@@ -8,10 +8,14 @@ import "react-calendar/dist/Calendar.css";
 import TodoList from "../TodoList/TodoList";
 import { Link } from "react-router-dom";
 import frame161 from '../../assets/Frame161.png';
+import Group162 from "../../assets/Group162.png";
+import { useNavigate } from "react-router-dom";
+
 
 const CalendarScreen = () => {
   const [value, setValue] = useState(new Date());
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const tasks = useSelector((state) => state.todos.list);
 
@@ -19,7 +23,7 @@ const CalendarScreen = () => {
     setValue(date);
     dispatch(setDate(date));
   };
-
+ const handleAddTask = () => navigate("/AddTask");
   const hasTasks = tasks && tasks.length > 0;
 
   return (
@@ -40,8 +44,7 @@ const CalendarScreen = () => {
           <div className={styles.noEvents}>
             <p>No events</p>
             <img src={frame161} alt="No events" className={styles.noEventsImage} />
-            
-          </div>
+            </div>
         )}
       </div>
     
@@ -49,7 +52,8 @@ const CalendarScreen = () => {
     <Link to="/AddTask" className={styles.backButton}>
       Back
     </Link>
-  </div>
+    <img src={Group162} alt="Group162" onClick={handleAddTask} className={styles.cross} />
+    </div>
         
     </div>
   );

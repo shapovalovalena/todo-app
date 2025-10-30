@@ -16,8 +16,17 @@ const todoSlice = createSlice({
         completed: false,
       });
     },
-  },
-});
-
-export const { addTodo } = todoSlice.actions;
+    deleteTodo: (state, action) => {
+      state.list = state.list.filter(todo => todo.id !== action.payload);
+    },
+    editTodo: (state, action) => {
+      const { id, text, date } = action.payload;
+      const existingTodo = state.list.find(todo => todo.id === id);
+      if (existingTodo) {
+        existingTodo.text = text;
+        existingTodo.date = date;
+      }
+    },
+}});
+export const { addTodo, deleteTodo, editTodo } = todoSlice.actions;
 export default todoSlice.reducer;
